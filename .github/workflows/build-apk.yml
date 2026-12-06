@@ -1,3 +1,4 @@
+
 name: Build Noor AlMuslim APK
 
 on:
@@ -28,6 +29,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -49,3 +52,4 @@ jobs:
           name: Noor-AlMuslim-v1.0.0-APK
           path: output/Noor-AlMuslim-v1.0.0.apk
           retention-days: 14
+          

@@ -3,22 +3,28 @@ name: Build Noor AlMuslim APK
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
-      - "Noor-AlMuslim-audio-default-adhan1.zip"
+      - "Noor-AlMuslim-v1.0.0-Android (5).zip"
       - ".github/workflows/build-apk.yml"
+
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Extract Android project
         run: |
-          unzip -oq "Noor-AlMuslim-audio-default-adhan1.zip" -d .
+          unzip -oq "Noor-AlMuslim-v1.0.0-Android (5).zip" -d .
           test -f android/app/build.gradle.kts
 
       - name: Set up JDK 17
@@ -41,7 +47,7 @@ jobs:
         working-directory: android
         run: gradle assembleDebug --no-daemon
 
-      - name: Prepare APK artifact
+      - name: Prepare APK
         run: |
           mkdir -p output
           cp android/app/build/outputs/apk/debug/app-debug.apk output/Noor-AlMuslim-v1.0.0.apk
@@ -52,5 +58,4 @@ jobs:
           name: Noor-AlMuslim-v1.0.0-APK
           path: output/Noor-AlMuslim-v1.0.0.apk
           retention-days: 14
-          
           

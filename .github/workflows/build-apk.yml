@@ -17,7 +17,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -q Noor-AlMuslim-v1.0.0-Android.zip -d .
+          unzip -oq Noor-AlMuslim-v1.0.0-Android.zip -d .
           test -f android/app/build.gradle.kts
 
       - name: Set up JDK 17

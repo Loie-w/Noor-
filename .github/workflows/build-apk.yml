@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - "Noor-AlMuslim2.zip"
+      - "Noor-AlMuslim-2.zip"
       - ".github/workflows/build-apk.yml"
 
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -oq "Noor-AlMuslim2.zip" -d .
+          unzip -oq "Noor-AlMuslim-2.zip" -d .
           test -f android/app/build.gradle.kts
 
       - name: Set up JDK 17

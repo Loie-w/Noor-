@@ -26,8 +26,14 @@ jobs:
 
       - name: Install Android SDK platform 36
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKM" ]; then
+            yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+            "$SDKM" "platforms;android-36" "build-tools;36.0.0" || true
+          else
+            echo "sdkmanager not found at $SDKM, using preinstalled SDK"
+          fi
+          ls "$ANDROID_HOME/platforms" || true
 
       - name: Extract project
         run: |
@@ -46,4 +52,3 @@ jobs:
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
-
